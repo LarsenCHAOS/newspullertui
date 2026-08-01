@@ -1,0 +1,20 @@
+[package]
+name = "news-puller-tui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "json"] }
+feed-rs = "2"
+serde = { version = "1", features = ["derive"] }
+chrono = "0.4"
+html-escape = "0.2"
+open = "5"
+unicode-width = "0.2"
+
+[profile.release]
+lto = true
+strip = true
